@@ -1,7 +1,7 @@
 //! SigmaOS-networking - SigmaOS Component
 //!
 //! Critical system infrastructure component for SigmaOS,
-//! inspired by Arch Linux and Debian architecture.
+//! SigmaOS-native component
 
 use anyhow::Result;
 use log::{info, error};
