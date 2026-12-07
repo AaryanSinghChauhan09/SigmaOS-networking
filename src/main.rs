@@ -1,8 +1,8 @@
-use ::networking::{networking, Config};
+use ::networking::{Config, Networking};
 
 fn main() -> anyhow::Result<()> {
     let config = Config::default();
-    let mut component = networking::new(config);
+    let component = Networking::new(config);
     let _ = &component;
     println!("SigmaOS-networking operational");
     Ok(())

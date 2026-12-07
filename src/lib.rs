@@ -4,7 +4,7 @@
 //! SigmaOS-native component
 
 use anyhow::Result;
-use log::{error, info};
+use log::info;
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
@@ -46,12 +46,12 @@ pub enum ComponentStatus {
 }
 
 /// Main component implementation
-pub struct networking {
+pub struct Networking {
     config: Config,
     status: ComponentStatus,
 }
 
-impl networking {
+impl Networking {
     pub fn new(config: Config) -> Self {
         Self {
             config,
@@ -66,7 +66,7 @@ impl networking {
     }
 }
 
-impl Component for networking {
+impl Component for Networking {
     fn name(&self) -> &str {
         "SigmaOS-networking"
     }
@@ -119,21 +119,21 @@ mod tests {
     #[test]
     fn test_component_creation() {
         let config = Config::default();
-        let component = networking::new(config);
+        let component = Networking::new(config);
         assert_eq!(component.name(), "SigmaOS-networking");
         assert_eq!(component.version(), "0.1.0");
     }
 
     #[test]
     fn test_initialization() {
-        let mut component = networking::new(Config::default());
+        let mut component = Networking::new(Config::default());
         component.initialize().unwrap();
         assert!(matches!(component.status(), ComponentStatus::Stopped));
     }
 
     #[test]
     fn test_start_stop() {
-        let mut component = networking::new(Config::default());
+        let mut component = Networking::new(Config::default());
         component.initialize().unwrap();
         component.start().unwrap();
         assert!(matches!(component.status(), ComponentStatus::Running));

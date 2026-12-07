@@ -1,6 +1,5 @@
 //! Network address types for SigmaOS networking layer.
 use std::fmt;
-use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::str::FromStr;
 
 pub use std::net::{IpAddr as IpAddress, SocketAddr as SocketAddress};
