@@ -1,7 +1,7 @@
 //! Network address types for SigmaOS networking layer.
 use std::fmt;
-use std::str::FromStr;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
+use std::str::FromStr;
 
 pub use std::net::{IpAddr as IpAddress, SocketAddr as SocketAddress};
 
@@ -13,7 +13,10 @@ pub struct Endpoint {
 
 impl Endpoint {
     pub fn new(host: impl Into<String>, port: u16) -> Self {
-        Self { host: host.into(), port }
+        Self {
+            host: host.into(),
+            port,
+        }
     }
     pub fn loopback(port: u16) -> Self {
         Self::new("127.0.0.1", port)
@@ -34,8 +37,13 @@ impl FromStr for Endpoint {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let mut parts = s.rsplitn(2, ':');
         let port_str = parts.next().ok_or_else(|| format!("missing port in {s}"))?;
-        let host = parts.next().ok_or_else(|| format!("missing host in {s}"))?.to_string();
-        let port = port_str.parse::<u16>().map_err(|e| format!("bad port: {e}"))?;
+        let host = parts
+            .next()
+            .ok_or_else(|| format!("missing host in {s}"))?
+            .to_string();
+        let port = port_str
+            .parse::<u16>()
+            .map_err(|e| format!("bad port: {e}"))?;
         Ok(Endpoint::new(host, port))
     }
 }

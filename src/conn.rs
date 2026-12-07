@@ -15,10 +15,10 @@ impl fmt::Display for ConnState {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let s = match self {
             ConnState::Disconnected => "disconnected",
-            ConnState::Connecting   => "connecting",
-            ConnState::Connected    => "connected",
-            ConnState::Closing      => "closing",
-            ConnState::Failed       => "failed",
+            ConnState::Connecting => "connecting",
+            ConnState::Connected => "connected",
+            ConnState::Closing => "closing",
+            ConnState::Failed => "failed",
         };
         write!(f, "{s}")
     }
@@ -34,8 +34,9 @@ pub enum ConnError {
 impl fmt::Display for ConnError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            ConnError::InvalidTransition { from, to } =>
-                write!(f, "invalid transition {from} -> {to}"),
+            ConnError::InvalidTransition { from, to } => {
+                write!(f, "invalid transition {from} -> {to}")
+            }
             ConnError::AlreadyConnected => write!(f, "already connected"),
             ConnError::NotConnected => write!(f, "not connected"),
         }
@@ -54,15 +55,30 @@ pub struct Connection {
 
 impl Connection {
     pub fn new(endpoint: Endpoint) -> Self {
-        Self { endpoint, state: ConnState::Disconnected, bytes_sent: 0, bytes_recv: 0 }
+        Self {
+            endpoint,
+            state: ConnState::Disconnected,
+            bytes_sent: 0,
+            bytes_recv: 0,
+        }
     }
 
     // ── Queries ──────────────────────────────────────────────────────────
-    pub fn state(&self) -> ConnState { self.state }
-    pub fn endpoint(&self) -> &Endpoint { &self.endpoint }
-    pub fn is_connected(&self) -> bool { self.state == ConnState::Connected }
-    pub fn bytes_sent(&self) -> u64 { self.bytes_sent }
-    pub fn bytes_recv(&self) -> u64 { self.bytes_recv }
+    pub fn state(&self) -> ConnState {
+        self.state
+    }
+    pub fn endpoint(&self) -> &Endpoint {
+        &self.endpoint
+    }
+    pub fn is_connected(&self) -> bool {
+        self.state == ConnState::Connected
+    }
+    pub fn bytes_sent(&self) -> u64 {
+        self.bytes_sent
+    }
+    pub fn bytes_recv(&self) -> u64 {
+        self.bytes_recv
+    }
 
     // ── Commands ─────────────────────────────────────────────────────────
     pub fn connect(&mut self) -> Result<(), ConnError> {
@@ -73,7 +89,10 @@ impl Connection {
                 Ok(())
             }
             ConnState::Connected => Err(ConnError::AlreadyConnected),
-            other => Err(ConnError::InvalidTransition { from: other, to: ConnState::Connected }),
+            other => Err(ConnError::InvalidTransition {
+                from: other,
+                to: ConnState::Connected,
+            }),
         }
     }
 

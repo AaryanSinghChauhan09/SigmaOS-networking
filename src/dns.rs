@@ -31,7 +31,9 @@ pub struct StaticResolver {
 }
 
 impl StaticResolver {
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
     pub fn add(&mut self, hostname: &str, addrs: Vec<IpAddr>) {
         self.entries.insert(hostname.to_lowercase(), addrs);
     }
