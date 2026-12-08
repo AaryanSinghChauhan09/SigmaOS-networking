@@ -116,11 +116,23 @@ fn main() -> ExitCode {
                 }
                 i += 1;
             }
+            let chunk = [0x5Au8; 100];
             for _ in 0..send_n {
-                c.record_send(100);
+                if let Err(e) = c.send(&chunk) {
+                    eprintln!("send failed: {e}");
+                    break;
+                }
             }
+            let mut rbuf = [0u8; 100];
             for _ in 0..recv_n {
-                c.record_recv(100);
+                match c.recv(&mut rbuf) {
+                    Ok(0) => break,
+                    Ok(_) => {}
+                    Err(e) => {
+                        eprintln!("recv failed: {e}");
+                        break;
+                    }
+                }
             }
             println!(
                 "sent={} recv={} state={}",
