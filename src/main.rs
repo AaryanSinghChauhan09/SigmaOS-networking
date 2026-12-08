@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-networking — endpoint/DNS/connection CLI.
 //!
 //! Commands:

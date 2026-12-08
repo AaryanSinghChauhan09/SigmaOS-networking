@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-networking - SigmaOS Component
 //!
 //! Critical system infrastructure component for SigmaOS,
