@@ -1,6 +1,6 @@
 ---
 name: sigmaos-networking-maintenance
-description: Maintain SigmaOS-networking (system): SigmaOS networking stack and protocol implementations
+description: "Maintain SigmaOS-networking (system): SigmaOS networking stack and protocol implementations"
 ---
 
 # SigmaOS-networking Maintenance & Parity Skill
