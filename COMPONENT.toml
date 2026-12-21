@@ -7,7 +7,7 @@ description = "SigmaOS networking stack and protocol implementations"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["networking", "sigmaos-networking"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
