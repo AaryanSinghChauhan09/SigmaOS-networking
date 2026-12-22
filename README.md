@@ -4,7 +4,7 @@
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 5 source file(s), ~768 non-empty LOC
 - **Tests:** `tests/` present
-- **Provides:** `component`
+- **Provides:** `networking`, `sigmaos-networking`
 - **Depends on:** `SigmaOS-system`
 
 ## CLI
