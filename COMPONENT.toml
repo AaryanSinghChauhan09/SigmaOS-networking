@@ -8,7 +8,7 @@ upstream = []
 
 [contract]
 provides = ["networking", "sigmaos-networking"]
-depends_on = ["SigmaOS-system"]
+depends_on = ["SigmaOS-kernel"]
 
 [maturity]
 status = "Implemented"

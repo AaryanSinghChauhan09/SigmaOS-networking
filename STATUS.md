@@ -22,10 +22,10 @@
 - **Provides:** networking, sigmaos-networking
 - **Consolidation / Suite Status:** Standalone (not part of a consolidated suite in `CONSOLIDATION.toml`)
 - **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
-- **GitHub Wiki Staging (`wiki/`):** Present (WARNING: contains unreplaced `$comp` placeholder)
+- **GitHub Wiki Staging (`wiki/`):** Present & Clean
 - **Reverse Dependents (0):** None
 - **Declared Dependencies (1, 0 unresolved):**
-- `SigmaOS-system` -> Resolved to sibling `SigmaOS-system` (Maturity: `Implemented`, LOC: 535)
+- `SigmaOS-kernel` -> Resolved to sibling `SigmaOS-kernel` (Maturity: `Implemented`, LOC: 535)
 
 ## 3. AI Agent Rules for Future Development
 

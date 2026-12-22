@@ -5,7 +5,7 @@
 - **Implementation:** Rust crate — 5 source file(s), ~768 non-empty LOC
 - **Tests:** `tests/` present
 - **Provides:** `networking`, `sigmaos-networking`
-- **Depends on:** `SigmaOS-system`
+- **Depends on:** `SigmaOS-kernel`
 
 ## CLI
 
@@ -64,4 +64,4 @@ rather than hand-editing._
 
 ## Depends on
 
-- [SigmaOS-system](https://github.com/AaryanSinghChauhan09/SigmaOS-system) — declared dependency
+- [SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel) — declared dependency
