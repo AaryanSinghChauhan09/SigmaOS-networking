@@ -2,7 +2,7 @@
 name = "networking"
 version = "0.1.0"
 edition = "2021"
-description = "SigmaOS SigmaOS-networking component - Critical system infrastructure"
+description = "SigmaOS networking stack and protocol implementations"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-networking"
 
