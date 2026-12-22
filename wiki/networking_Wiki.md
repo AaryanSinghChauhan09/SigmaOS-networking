@@ -4,7 +4,7 @@ SigmaOS networking stack and protocol implementations
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `networking`, `sigmaos-networking`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
