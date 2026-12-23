@@ -20,8 +20,8 @@ Use this skill whenever modifying `SigmaOS-networking` code, tests, manifests, o
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | "component" |
-| **Depends on** | "SigmaOS-system" |
+| **Provides** | "networking", "sigmaos-networking" |
+| **Depends on** | "SigmaOS-kernel" |
 
 ## 2. Current Status
 
