@@ -10,7 +10,7 @@ Apply this skill when aligning `SigmaOS-networking` (`Networking, IPC & Protocol
 ## 1. Domain Parity Benchmarks (Internal Reference Only)
 
 - **Debian Benchmark:** Debian `NetworkManager` / `systemd-networkd` / `iproute2` / `nftables` clean separation
-- **Linux Mint Benchmark:** Linux Mint zero-config Wi-Fi/Bluetooth tray UX and offline-friendly diagnostics
+- **Linux Mint Benchmark:** Linux Mint zero-config Wi-Fi/Bluetooth tray UX and Kali unprivileged/bounded packet-capture & network-audit diagnostics
 - **Contract:** `provides`: `networking`, `sigmaos-networking` · `depends_on`: `SigmaOS-kernel`
 
 ## 2. Packaging, FHS & Identity Rules
