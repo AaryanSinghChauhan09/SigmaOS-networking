@@ -113,6 +113,10 @@ impl Component for Networking {
     }
 }
 
+pub mod addr;
+pub mod conn;
+pub mod dns;
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -142,7 +146,3 @@ mod tests {
         assert!(matches!(component.status(), ComponentStatus::Stopped));
     }
 }
-
-pub mod addr;
-pub mod conn;
-pub mod dns;
