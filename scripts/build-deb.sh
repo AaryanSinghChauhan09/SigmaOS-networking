@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: SigmaOS networking stack and protocol implementations
- SigmaOS networking stack and protocol implementations
+ SigmaOS component: SigmaOS networking stack and protocol implementations
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
